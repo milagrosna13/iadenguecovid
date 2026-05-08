@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente Inteligente Médico</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container{
+            background: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+        h1{ text-align: center; color: #333; font-size: 24px;}
+        h3{ color: #555; border-bottom: 1px solid #ccc; padding-bottom: 5px;}
+        .campo{ margin-bottom: 10px; }
+        label{ font-weight: bold; cursor: pointer;}
+        select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px;}
+        button{
+            width: 100%; padding: 12px; background-color: #007bff;
+            border: none; color: white; border-radius: 8px;
+            cursor: pointer; font-size: 16px; margin-top: 15px;
+        }
+        button:hover{ background-color: #0056b3; }
+        .btn-reset {
+            display: block; width: 100%; padding: 12px; background-color: #6c757d;
+            color: white; text-align: center; border-radius: 8px;
+            text-decoration: none; margin-top: 10px; box-sizing: border-box;
+        }
+        .btn-reset:hover { background-color: #5a6268; }
+        .resultado{
+            margin-top: 20px; padding: 15px; border-radius: 8px;
+            background-color: #e9ecef; text-align: center; font-weight: bold;
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Clasificación Médica (Agente Inteligente)</h1>
+
+        <form action="/analizar" method="POST">
+            
+            <h3>Síntomas (Percepción)</h3>
+            <div class="campo"><label><input type="checkbox" name="fiebre"> Fiebre</label></div>
+            <div class="campo"><label><input type="checkbox" name="tos"> Tos</label></div>
+            <div class="campo"><label><input type="checkbox" name="dolor_garganta"> Dolor de garganta</label></div>
+            <div class="campo"><label><input type="checkbox" name="dolor_muscular"> Dolor muscular</label></div>
+
+            <h3>Epidemiología y Antecedentes</h3>
+            <div class="campo"><label><input type="checkbox" name="viaje_reciente"> Viaje reciente (ej. Brasil)</label></div>
+            <div class="campo"><label><input type="checkbox" name="contacto_dengue"> Contacto con Dengue</label></div>
+            <div class="campo">
+                <label>Lugar de Residencia (Entorno):</label>
+                <select name="residencia">
+                    <option value="otra">Otra provincia</option>
+                    <option value="corrientes">Corrientes (Brote activo)</option>
+                </select>
+            </div>
+
+            <h3>Comorbilidades</h3>
+            <div class="campo"><label><input type="checkbox" name="asma"> Asma</label></div>
+            <div class="campo"><label><input type="checkbox" name="hipertension"> Presión Arterial Alta</label></div>
+
+            <button type="submit">Analizar Paciente</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                {{ resultado }}
+            </div>
+            <!-- ESTE ES EL BOTÓN MÁGICO QUE TE FALTABA -->
+            <a href="/" class="btn-reset">🔄 Evaluar otro paciente</a>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
