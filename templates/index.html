@@ -6,82 +6,274 @@
     <title>Agente Inteligente Médico</title>
 
     <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body{
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container{
-            background: white;
+            align-items: flex-start;
             padding: 30px;
-            width: 450px;
+            color: white;
+        }
+
+        .container{
+            width: 700px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 25px;
+            color: #60a5fa;
+            font-size: 32px;
+        }
+
+        h2{
+            margin-bottom: 15px;
+            color: #e2e8f0;
+            font-size: 20px;
+        }
+
+        .seccion{
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .grid-2{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        label{
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        input[type="number"],
+        select{
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 5px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        hr{
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        strong{
+            color: #93c5fd;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .motor{
+            margin-top: 15px;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
             border-radius: 12px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
         }
-        h1{ text-align: center; color: #333; font-size: 24px;}
-        h3{ color: #555; border-bottom: 1px solid #ccc; padding-bottom: 5px;}
-        .campo{ margin-bottom: 10px; }
-        label{ font-weight: bold; cursor: pointer;}
-        select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px;}
-        button{
-            width: 100%; padding: 12px; background-color: #007bff;
-            border: none; color: white; border-radius: 8px;
-            cursor: pointer; font-size: 16px; margin-top: 15px;
+
+        .btn:hover{
+            background: #1d4ed8;
+            transform: scale(1.02);
         }
-        button:hover{ background-color: #0056b3; }
-        .btn-reset {
-            display: block; width: 100%; padding: 12px; background-color: #6c757d;
-            color: white; text-align: center; border-radius: 8px;
-            text-decoration: none; margin-top: 10px; box-sizing: border-box;
-        }
-        .btn-reset:hover { background-color: #5a6268; }
+
         .resultado{
-            margin-top: 20px; padding: 15px; border-radius: 8px;
-            background-color: #e9ecef; text-align: center; font-weight: bold;
-            color: #d9534f;
+            margin-top: 20px;
+            background: rgba(34,197,94,0.15);
+            border: 1px solid rgba(34,197,94,0.3);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #dcfce7;
         }
+
+        .btn-reset{
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 15px;
+            background: #475569;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-reset:hover{
+            background: #334155;
+        }
+
     </style>
 </head>
+
 <body>
 
     <div class="container">
-        <h1>Clasificación Médica (Agente Inteligente)</h1>
+
+        <h1>🏥 AI Inferencia Médica</h1>
 
         <form action="/analizar" method="POST">
-            
-            <h3>Síntomas (Percepción)</h3>
-            <div class="campo"><label><input type="checkbox" name="fiebre"> Fiebre</label></div>
-            <div class="campo"><label><input type="checkbox" name="tos"> Tos</label></div>
-            <div class="campo"><label><input type="checkbox" name="dolor_garganta"> Dolor de garganta</label></div>
-            <div class="campo"><label><input type="checkbox" name="dolor_muscular"> Dolor muscular</label></div>
 
-            <h3>Epidemiología y Antecedentes</h3>
-            <div class="campo"><label><input type="checkbox" name="viaje_reciente"> Viaje reciente (ej. Brasil)</label></div>
-            <div class="campo"><label><input type="checkbox" name="contacto_dengue"> Contacto con Dengue</label></div>
-            <div class="campo">
-                <label>Lugar de Residencia (Entorno):</label>
-                <select name="residencia">
-                    <option value="otra">Otra provincia</option>
-                    <option value="corrientes">Corrientes (Brote activo)</option>
-                </select>
+            <div class="seccion">
+
+                <h2>Percepción del Paciente</h2>
+
+                <strong>Datos Personales</strong>
+
+                <div class="grid-2">
+
+                    <div>
+                        Edad
+                        <input type="number" name="edad" min="0" max="120">
+                    </div>
+
+                    <div>
+                        Sexo
+                        <select name="sexo">
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <strong>Síntomas Clínicos</strong>
+
+                <div class="grid-2">
+
+                    <label><input type="checkbox" name="fiebre"> Fiebre</label>
+
+                    <label><input type="checkbox" name="tos_seca"> Tos seca</label>
+
+                    <label><input type="checkbox" name="dolor_garganta"> Dolor de garganta</label>
+
+                    <label><input type="checkbox" name="dolor_muscular"> Dolor muscular</label>
+
+                    <label><input type="checkbox" name="dolor_ocular"> Dolor ocular</label>
+
+                    <label><input type="checkbox" name="dificultad_respirar"> Dificultad respiratoria</label>
+
+                    <label><input type="checkbox" name="nausea_vomito"> Náuseas / vómitos</label>
+
+                    <label><input type="checkbox" name="manchas"> Manchas en piel</label>
+
+                    <label><input type="checkbox" name="perdida_olfato"> Pérdida de olfato</label>
+
+                </div>
+
+                <hr>
+
+                <strong>Contexto Epidemiológico</strong>
+
+                <div class="grid-2">
+
+                    <label><input type="checkbox" name="contacto_dengue"> Contacto Dengue</label>
+
+                    <label><input type="checkbox" name="contacto_covid"> Contacto COVID-19</label>
+
+                    <label><input type="checkbox" name="viajo_brasil"> Viajó a Brasil</label>
+
+                    <label><input type="checkbox" name="en_corrientes"> Vive en Corrientes</label>
+
+                    <label><input type="checkbox" name="es_verano"> Verano</label>
+
+                    <label><input type="checkbox" name="brote_dengue"> Brote activo Dengue</label>
+
+                </div>
+
+                <hr>
+
+                <strong>Comorbilidades</strong>
+
+                <div class="grid-2">
+
+                    <label><input type="checkbox" name="asma"> Asma</label>
+
+                    <label><input type="checkbox" name="hipertension"> Hipertensión</label>
+
+                </div>
+
             </div>
 
-            <h3>Comorbilidades</h3>
-            <div class="campo"><label><input type="checkbox" name="asma"> Asma</label></div>
-            <div class="campo"><label><input type="checkbox" name="hipertension"> Presión Arterial Alta</label></div>
+            <div class="seccion">
 
-            <button type="submit">Analizar Paciente</button>
+                <h2>Motor de Inferencia</h2>
+
+                <div class="motor">
+
+                    <select name="accion" required>
+
+                        <option value="">Seleccione un motor</option>
+
+                        <option value="reglas">
+                            Sistema Basado en Reglas
+                        </option>
+
+                        <option value="pgmpy">
+                            Red Bayesiana (PGMPY)
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Analizar Paciente
+                </button>
+
+            </div>
+
         </form>
 
         {% if resultado %}
+
             <div class="resultado">
                 {{ resultado }}
             </div>
-            <!-- ESTE ES EL BOTÓN MÁGICO QUE TE FALTABA -->
-            <a href="/" class="btn-reset">🔄 Evaluar otro paciente</a>
+
+            <a href="/" class="btn-reset">
+                Evaluar otro paciente
+            </a>
+
         {% endif %}
 
     </div>
